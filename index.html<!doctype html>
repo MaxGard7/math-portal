@@ -1,0 +1,156 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Game Portal</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0b0f1a;
+      color: #0ED9E7;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 16px;
+      background: #11182a;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #0ED9E7;
+    }
+    .game-window {
+      height: 100vh;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .game-window iframe {
+      width: 98%;
+      height: 98%;
+      border: none;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .custom-loader {
+      padding: 16px;
+      background: #141b2d;
+      text-align: center;
+    }
+    .custom-loader input, .custom-loader button {
+      padding: 8px;
+      margin: 5px;
+      font-size: 14px;
+      border-radius: 4px;
+      border: none;
+    }
+    .custom-loader input {
+      width: 60%;
+    }
+    .custom-loader button {
+      background: #0ED9E7;
+      cursor: pointer;
+    }
+    .game-list {
+      padding: 20px;
+      background: #141b2d;
+    }
+    .game-list h2 {
+      margin-top: 0;
+      font-size: 18px;
+      color: #0ED9E7;
+    }
+    .game-list a {
+      display: block;
+      padding: 8px 0;
+      font-size: 16px;
+      color: #0ED9E7;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      cursor: pointer;
+    }
+    .game-list a:hover {
+      color: #40f5ff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Made by Max Gardner</h1>
+  </header>
+
+  <div class="game-window">
+    <iframe id="gameFrame" src=""></iframe>
+  </div>
+
+  <div class="custom-loader">
+    <input type="text" id="urlInput" placeholder="Enter game URL (https://)">
+    <button onclick="loadCustomUrl()">Load</button>
+  </div>
+
+  <div class="game-list">
+    <h2>Games</h2>
+
+    <a onclick="loadEmbed('https://evilmonke.github.io/')">Geometry Spot</a>
+    <a onclick="loadEmbed('https://dddavit.github.io/subway')">Subway Surfers</a>
+    <a onclick="loadEmbed('https://www.friv.com/z/games/basketchamps/game.html')">Basket Champs</a>
+    <a onclick="loadEmbed('https://ubg365.github.io/gunspin/play.html')">Gun Spin</a>
+    <a onclick="loadEmbed('https://mathplayground.com')">PANIC</a>
+    <a onclick="loadEmbed('https://evilmonke.github.io/')">MonkeyGG2</a>
+    <a onclick="loadEmbed('https://littlealchemy2.com')">Little Alchemy 2</a>
+    <a onclick="loadEmbed('https://neal.fun')">Neal.fun</a>
+    <a onclick="loadEmbed('https://lolbeans.io/')">Beans LOL</a>
+    <a onclick="loadEmbed('https://linerider.com')">Line Rider</a>
+    <a onclick="loadEmbed('https://mathgames69.github.io')">Mathgames69</a>
+    <a onclick="loadEmbed('https://swordslasher.com/games/ovo3/')">OVO Dimensions (OVO 3)</a>
+    <a onclick="loadEmbed('https://poki.to')">Poki</a>
+    <a onclick="loadEmbed('https://www.proxysite.com/')">Proxy</a>
+    <a onclick="loadEmbed('https://ovo.drakeerv.com/')">OVO Mod Home</a>
+    <a onclick="loadEmbed('https://gooberdash.winterpixel.io/')">Goober Dash</a>
+    <a onclick="loadEmbed('https://monstertracks.github.io/go/class-368.html#')">Make It Meme</a>
+    <a onclick="loadEmbed('https://infinite-craft.com')">Infinite Craft</a>
+    <a onclick="loadEmbed('https://geometrydash-game.io/bullet-bros')">Bullet Bros</a>
+    <a onclick="loadEmbed('https://monstertracks.github.io')">Monster Tracks</a>
+    <a onclick="loadEmbed('https://glamorous-traci-mathgames-9a92ea84.koyeb.app/')">Interstellar (new shuttle)</a>
+    <a onclick="loadEmbed('https://snow-rider.io/')">Snow Rider 3D</a>
+    <a onclick="loadEmbed('https://www.mathnook.com/')">Mathnook</a>
+    <a onclick="loadEmbed('https://object-lesson.github.io/')">Classroom 15x</a>
+    <a onclick="loadEmbed('https://optical.toys/')">Optical Toys</a>
+    <a onclick="loadEmbed('https://escaperoad.io/')">Escape Road</a>
+    <a onclick="loadEmbed('https://escaperoad2.io/')">Escape Road 2</a>
+    <a onclick="loadEmbed('https://www.hoodamath.com/games/unblocked.html')">More Games</a>
+    <a onclick="loadEmbed('https://easyfun.gg')">Easyfun</a>
+    <a onclick="loadEmbed('https://unblocked-games.s3.amazonaws.com/index.html')">Even More Games</a>
+    <a onclick="loadEmbed('https://slowroads.io/')">Slowroads</a>
+    <a onclick="loadEmbed('https://cu.global.ssl.fastly.net/')">Shuttle</a>
+    <a onclick="loadEmbed('https://blockblast.org/blaze-drifter')">Blaze Drift</a>
+    <a onclick="loadEmbed('https://www.calculator.net/')">Calculator</a>
+    <a onclick="loadEmbed('https://azgames.io/traffic-road')">Traffic Road</a>
+    <a onclick="loadEmbed('https://azgames.io/')">Az Games</a>
+  </div>
+
+  <script>
+    function loadCustomUrl() {
+      const input = document.getElementById('urlInput');
+      const frame = document.getElementById('gameFrame');
+      let url = input.value.trim();
+      if (url) {
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+          url = 'https://' + url;
+        }
+        frame.src = url;
+      } else {
+        alert('Please enter a valid URL');
+      }
+    }
+
+    function loadEmbed(url) {
+      const frame = document.getElementById('gameFrame');
+      frame.src = url;
+    }
+  </script>
+</body>
+</html>
+
